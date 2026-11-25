@@ -74,6 +74,19 @@ see the transition, e.g. *"Configuration updated by your organization (12 → 13
 }
 ```
 
+## Dependencies per platform
+
+Use: any current browser on Linux, macOS or Windows, nothing to install.
+
+The tests (`node --test tests/*.test.mjs`) need Node 20+, no packages:
+
+```
+sudo dnf install nodejs                   # Fedora (on an Atomic desktop, inside a toolbox)
+sudo apt install nodejs                   # Debian 13+ / Ubuntu
+brew install node                         # macOS, Homebrew
+winget install --id OpenJS.NodeJS.LTS     # Windows
+```
+
 ## Licensing
 
 **Mine — GNU Affero General Public License v3.0 or later.** Everything in this
