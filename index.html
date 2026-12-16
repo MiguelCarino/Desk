@@ -33,6 +33,7 @@
        (shared across *.carino.systems) > localStorage > Gold & Black. -->
   <meta name="theme-color" content="#050505" id="carinoThemeColor">
   <script>
+  // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
   (function () {
     var d = document.documentElement, t = null;
     function pick(v) { return v === 'gold' ? 'gold' : (v === 'color' || v === 'colour') ? 'color' : null; }
@@ -45,6 +46,7 @@
     var meta = document.getElementById('carinoThemeColor');
     if (meta) meta.content = t === 'gold' ? '#050505' : (dark ? '#0e1420' : '#eef3fc');
   })();
+  // @license-end
   </script>
   <link rel="stylesheet" href="fonts/carino-fonts.css">
   <link rel="stylesheet" href="carino-ui.css">
@@ -660,6 +662,10 @@
 <div data-carino-about hidden>
   <p><span><span data-i18n>Runs in your browser. Nothing you add here is uploaded.</span> <span class="pl-also" data-i18n>A configuration source you connect is fetched from the URL you enter; Edit files opens files.carino.systems.</span></span></p>
 </div>
+<!-- The navbar's About window shows this in its Licence tab. -->
+<div data-carino-licence hidden>
+  <p class="cn-third"><span data-i18n>JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.</span> <a href="jslicense.html" rel="jslicense">jslicense.html</a></p>
+</div>
 
 
   <div id="notification-toast" class="toast ok" role="status"></div>
@@ -675,7 +681,7 @@
         <button type="button" class="cs-btn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="btn-t" data-i18n>Export</span><span class="cs-caret">▾</span></button>
         <div class="cs-menu-panel" role="menu" hidden>
           <button type="button" class="cs-menu-item" role="menuitem" id="btn-backup">Backup</button>
-          <button type="button" class="cs-menu-item" role="menuitem" id="btn-load" onclick="document.getElementById('jsonUpload').click()">Load</button>
+          <button type="button" class="cs-menu-item" role="menuitem" id="btn-load" data-action="pickJson">Load</button>
           <div class="cs-menu-div"></div>
           <button type="button" class="cs-menu-item" role="menuitem" id="btn-open-files"><span data-i18n>Open in Files</span> <span class="cs-menu-note">.json</span></button>
         </div>
@@ -718,7 +724,7 @@
         <span id="search-count" style="display:none;"></span>
       </div>
       <!-- Empty state: only if no template could be loaded (the default one normally is). -->
-      <div id="welcome-msg" class="dropzone" style="margin-top:40px;" onclick="document.getElementById('jsonUpload').click()">
+      <div id="welcome-msg" class="dropzone" style="margin-top:40px;" data-action="pickJson">
         <div><span data-i18n>No snippets loaded. Drop a Desk JSON file here or</span> <strong data-i18n>browse</strong></div>
         <div class="dz-hint" data-i18n>Read in this browser</div>
       </div>
@@ -730,11 +736,11 @@
       <div class="drawer-header" id="drawer-handle">
         <span id="note-header-text">📝 Notes</span>
         <div class="drawer-controls">
-          <button type="button" id="orient-toggle" title="Notes: side / bottom" aria-label="Notes: side / bottom" onclick="toggleDrawerOrientation()"></button>
-          <button type="button" id="timeline-toggle" title="Notes / timeline" aria-label="Notes / timeline" onclick="toggleTimeline()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
-          <button type="button" id="drawer-min" title="Minimize" aria-label="Minimize" onclick="resizeDrawer('minimized')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19h14"/></svg></button>
-          <button type="button" id="drawer-normal" title="Restore" aria-label="Restore" onclick="resizeDrawer('normal')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="10" rx="1"/></svg></button>
-          <button type="button" id="drawer-max" title="Maximize" aria-label="Maximize" onclick="resizeDrawer('maximized')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h16"/></svg></button>
+          <button type="button" id="orient-toggle" title="Notes: side / bottom" aria-label="Notes: side / bottom" data-action="toggleDrawerOrientation"></button>
+          <button type="button" id="timeline-toggle" title="Notes / timeline" aria-label="Notes / timeline" data-action="toggleTimeline"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+          <button type="button" id="drawer-min" title="Minimize" aria-label="Minimize" data-action="resizeDrawer" data-state="minimized"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19h14"/></svg></button>
+          <button type="button" id="drawer-normal" title="Restore" aria-label="Restore" data-action="resizeDrawer" data-state="normal"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="10" rx="1"/></svg></button>
+          <button type="button" id="drawer-max" title="Maximize" aria-label="Maximize" data-action="resizeDrawer" data-state="maximized"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h16"/></svg></button>
         </div>
       </div>
       <textarea id="note-input" placeholder="..."></textarea>
@@ -990,6 +996,7 @@
   <input type="file" id="jsonUpload" accept=".json" />
   <script src="./assets/js/default.js"></script>
 <script>
+  // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
   // --- STATE ---
   let sessions = [];
   let activeSessionId = null;
@@ -1521,7 +1528,9 @@
       el.title = [d.requesterName, d.ticketID, d.priority, currentLang.toUpperCase()].filter(Boolean).join(" · ")
         + `\n${flowT("tabRenameHint", "Double-click to rename")}`;
       const hint = index < 9 ? `<sup class="tab-num">${index + 1}</sup>` : "";
-      el.innerHTML = `<div class="tab-status-dot"></div><span class="tab-label">${escapeFlowHtml(s.title)}</span>${hint}<span class="tab-close" onclick="closeTab(event, ${s.id})">×</span>`;
+      el.innerHTML = `<div class="tab-status-dot"></div><span class="tab-label">${escapeFlowHtml(s.title)}</span>${hint}<span class="tab-close">×</span>`;
+      // Its own listener, so closing stops before the tab's click switches to it.
+      el.querySelector(".tab-close").addEventListener("click", (e) => closeTab(e, s.id));
       el.addEventListener("dblclick", () => startTabRename(el, s));
       container.appendChild(el);
     });
@@ -2493,6 +2502,17 @@
   document.body.addEventListener("dragover", e => e.preventDefault());
   document.body.addEventListener("drop", e => { e.preventDefault(); if(e.dataTransfer.files[0]) readJsonFile(e.dataTransfer.files[0]); });
   document.getElementById("jsonUpload").addEventListener("change", (e) => { if(e.target.files[0]) readJsonFile(e.target.files[0]); });
+
+  // Static controls name their action in data-action (arguments in data-*).
+  const ACTIONS = {
+    pickJson: () => document.getElementById("jsonUpload").click(),
+    toggleDrawerOrientation: () => toggleDrawerOrientation(),
+    toggleTimeline: () => toggleTimeline(),
+    resizeDrawer: (el) => resizeDrawer(el.dataset.state)
+  };
+  document.querySelectorAll("[data-action]").forEach(el => {
+    if (ACTIONS[el.dataset.action]) el.addEventListener("click", (e) => ACTIONS[el.dataset.action](el, e));
+  });
 
   // --- NOTES DRAWER ---
   // The drawer docks either along the bottom (a wide strip under the grid) or
@@ -4527,6 +4547,7 @@
         return false;
       } }
   );
+  // @license-end
 </script>
   <script src="carino-navbar.js" data-app="Desk" data-repo="Desk" data-license="AGPL-3.0" defer></script>
   <script src="carino-theme.js" data-mark="logo.svg" data-mark-color="logo-color.svg" defer></script>
